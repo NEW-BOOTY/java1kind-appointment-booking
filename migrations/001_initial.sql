@@ -1,0 +1,8 @@
+-- Copyright © 2026 Devin B. Royal. All Rights Reserved.
+-- Appointment Booking Platform — Initial Migration
+CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL UNIQUE, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS clients (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, phone TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS services (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, duration_minutes INTEGER DEFAULT 60, price REAL DEFAULT 0.0, is_active BOOLEAN DEFAULT 1);
+CREATE TABLE IF NOT EXISTS availability_slots (id INTEGER PRIMARY KEY AUTOINCREMENT, service_id INTEGER REFERENCES services(id), start_time TIMESTAMP, end_time TIMESTAMP, is_available BOOLEAN DEFAULT 1);
+CREATE TABLE IF NOT EXISTS appointments (id INTEGER PRIMARY KEY AUTOINCREMENT, client_id INTEGER REFERENCES clients(id), service_id INTEGER REFERENCES services(id), confirmation_code TEXT NOT NULL UNIQUE, scheduled_at TIMESTAMP, status TEXT DEFAULT 'pending', notes TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+-- Copyright © 2026 Devin B. Royal. All Rights Reserved.

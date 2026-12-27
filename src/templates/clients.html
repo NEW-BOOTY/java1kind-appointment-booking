@@ -1,0 +1,15 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Clients</h1>
+<div class="card"><form method="POST" class="form-row">
+  <div class="field"><label>Name</label><input name="name" required></div>
+  <div class="field"><label>Email</label><input name="email" type="email" required></div>
+  <div class="field"><label>Phone</label><input name="phone"></div>
+  <div class="field" style="align-self:flex-end"><button class="btn" type="submit">Add</button></div>
+</form></div>
+<div class="card"><table><tr><th>Name</th><th>Email</th><th>Phone</th></tr>
+{% for c in clients %}<tr><td>{{ c.name }}</td><td>{{ c.email }}</td><td>{{ c.phone or '—' }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->

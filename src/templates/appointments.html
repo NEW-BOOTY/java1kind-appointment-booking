@@ -1,0 +1,10 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Appointments</h1>
+<p style="margin-bottom:1rem"><a href="{{ url_for('new_appointment') }}" class="btn">+ New Booking</a></p>
+<div class="card"><table><tr><th>Code</th><th>Scheduled</th><th>Status</th><th>Notes</th><th>Created</th></tr>
+{% for a in appointments %}<tr><td>{{ a.confirmation_code }}</td><td>{{ a.scheduled_at.strftime('%Y-%m-%d %H:%M') if a.scheduled_at else '—' }}</td><td>{{ a.status }}</td><td>{{ a.notes or '—' }}</td><td>{{ a.created_at.strftime('%Y-%m-%d') }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->

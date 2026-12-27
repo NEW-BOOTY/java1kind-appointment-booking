@@ -1,0 +1,18 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stat-grid">
+  <div class="stat"><div class="num">{{ stats.total }}</div><div class="label">Total Appointments</div></div>
+  <div class="stat"><div class="num">{{ stats.pending }}</div><div class="label">Pending</div></div>
+  <div class="stat"><div class="num">{{ stats.confirmed }}</div><div class="label">Confirmed</div></div>
+  <div class="stat"><div class="num">{{ stats.clients }}</div><div class="label">Clients</div></div>
+  <div class="stat"><div class="num">{{ stats.services }}</div><div class="label">Services</div></div>
+</div>
+<div class="card"><h2 style="font-size:1rem;margin-bottom:.75rem;">Recent Appointments</h2>
+{% if recent %}<table><tr><th>Code</th><th>Status</th><th>Created</th></tr>
+{% for a in recent %}<tr><td>{{ a.confirmation_code }}</td><td>{{ a.status }}</td><td>{{ a.created_at.strftime('%Y-%m-%d') }}</td></tr>{% endfor %}
+</table>{% else %}<p style="color:var(--muted)">No appointments yet. <a href="{{ url_for('new_appointment') }}">Book one</a>.</p>{% endif %}
+</div>
+{% endblock %}
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->

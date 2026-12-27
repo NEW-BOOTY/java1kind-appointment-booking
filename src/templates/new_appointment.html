@@ -1,0 +1,15 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block content %}
+<h1>New Appointment</h1>
+<div class="card" style="max-width:480px"><form method="POST">
+  <div class="field"><label>Client</label><select name="client_id" required><option value="">Select...</option>
+  {% for c in clients %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Service</label><select name="service_id" required><option value="">Select...</option>
+  {% for s in services %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Date &amp; Time</label><input name="scheduled_at" type="datetime-local" required></div>
+  <div class="field"><label>Notes</label><textarea name="notes" rows="3"></textarea></div>
+  <button class="btn" type="submit">Book Appointment</button>
+</form></div>
+{% endblock %}
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
